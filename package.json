@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/route.test.mjs && node tests/listener.test.mjs"
+    "test": "node tests/privacy-scan.test.mjs && node tests/route.test.mjs && node tests/listener.test.mjs"
   }
 }

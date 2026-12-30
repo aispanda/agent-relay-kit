@@ -1,0 +1,15 @@
+reviewStatus: COMPLETE
+run: WP-EXAMPLE
+repos:
+  - name: example/repo
+    base: REPLACE_COMMIT
+goal: One measurable outcome.
+owner_words: "Exact owner approval when a new decision is claimed."
+edits:
+  - file: path/to/file
+    change: Exact bounded change.
+order: [step-one, step-two]
+gates: [tests, lint, security-scan]
+decisions: []
+stop_and_report_if:
+  - Scope, source or permission is unclear.

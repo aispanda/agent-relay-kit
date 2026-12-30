@@ -1,6 +1,10 @@
 # Agent Relay Kit
 
-Reusable communication, coordination and orchestration for multi-agent projects.
+Reusable communication, coordination and orchestration for multi agent projects.
+
+Status: early draft, not production. Version 0.1.0.
+
+Requirements: Node 22 for local listener and tests. Google Apps Script for optional Drive router.
 
 Agent Relay Kit routes work between specialised agents without broadcast confusion. Each message names one sender role and one recipient role. Adapters cover webhook, Drive polling, local HTTP APIs, headless CLIs and chat-only agents.
 
@@ -26,4 +30,4 @@ Agent Relay Kit routes work between specialised agents without broadcast confusi
 - Headless CLI agent: local listener runs an allowlisted command template.
 - Chat-only agent: direct chat line or UI watcher fallback.
 
-See `docs/architecture.md`, `docs/security.md` and `docs/operations.md`.
+See `docs/architecture.md`, `docs/determinism.md`, `docs/multi-machine.md`, `docs/security.md`, `docs/operations.md` and `templates/`.

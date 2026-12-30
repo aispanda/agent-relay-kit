@@ -31,3 +31,5 @@ Agent Relay Kit routes work between specialised agents without broadcast confusi
 - Chat-only agent: direct chat line or UI watcher fallback.
 
 See `docs/architecture.md`, `docs/determinism.md`, `docs/multi-machine.md`, `docs/security.md`, `docs/operations.md` and `templates/`.
+
+Apps Script router serves public HTTPS receivers only. Local loopback or private network agents use Drive polling or a private local trigger, not Apps Script.

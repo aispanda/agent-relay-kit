@@ -2,13 +2,14 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
-import { edgeAllowed } from '../shared/route.mjs';
+import { edgeAllowed, parseRoute } from '../shared/route.mjs';
 
 const configPath = process.env.AGENT_RELAY_CONFIG || 'examples/config.example.json';
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const secret = process.env.AGENT_RELAY_SECRET;
 if (!secret) throw new Error('AGENT_RELAY_SECRET is required');
 let running = 0;
+const seenFileIds = new Set();
 const maxConcurrent = config.maxConcurrent || 1;
 
 function equal(a, b) {
@@ -29,19 +30,24 @@ const server = http.createServer((req, res) => {
     let data;
     try { data = JSON.parse(body); } catch { res.writeHead(400).end('bad json'); return; }
     const { fileId, name, fromRole, toRole } = data;
-    if (!fileId || !name || !edgeAllowed(config.allowedEdges || [], fromRole, toRole)) {
+    const parsed = typeof name === 'string' ? parseRoute(name) : null;
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(fileId || '') || !parsed || parsed.fromRole !== fromRole || parsed.toRole !== toRole || !edgeAllowed(config.allowedEdges || [], fromRole, toRole)) {
       res.writeHead(403).end('route not allowed'); return;
     }
     const adapter = config.adapters?.[toRole];
     if (!adapter?.command || !Array.isArray(adapter.args)) { res.writeHead(400).end('adapter not configured'); return; }
+    if (seenFileIds.has(fileId)) { res.writeHead(202, {'content-type':'application/json'}).end(JSON.stringify({ status: 'duplicate' })); return; }
     if (running >= maxConcurrent) { res.writeHead(429).end('busy'); return; }
+    seenFileIds.add(fileId);
+    res.writeHead(202, {'content-type':'application/json'}).end(JSON.stringify({ status: 'accepted', fileId }));
     const prompt = `Read handover file ${name} with id ${fileId}. Follow its scope, gates and stop conditions. Reply in handover.`;
     running++;
     const child = spawn(adapter.command, adapter.args.map(a => a.replace('{prompt}', prompt)), { shell: false, timeout: adapter.timeoutMs || 600000 });
-    let out = '', err = '';
-    child.stdout.on('data', d => out += d); child.stderr.on('data', d => err += d);
-    child.on('error', e => { running--; res.writeHead(502, {'content-type':'application/json'}).end(JSON.stringify({ error: String(e) })); });
-    child.on('close', code => { running--; res.writeHead(code === 0 ? 200 : 502, {'content-type':'application/json'}).end(JSON.stringify({ code, out, err })); });
+    let done = false;
+    const finish = code => { if (done) return; done = true; running--; console.log(JSON.stringify({ fileId, code })); };
+    child.stdout.resume(); child.stderr.resume();
+    child.on('error', () => finish(1));
+    child.on('close', finish);
   });
 });
 server.listen(Number(process.env.PORT || 8787), config.bind || '127.0.0.1');

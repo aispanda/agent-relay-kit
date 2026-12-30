@@ -15,8 +15,22 @@ test('role rules encode the six accepted alignment edits', () => {
   assert.match(rules, /valid code containing `<` is allowed in `edits` and `gates`/);
   assert.match(rules, /Direct exchange with the executor is allowed only for handoff drafts, second opinions when stuck, and PR diff review findings/);
   assert.match(rules, /provider\/model/);
+  assert.match(rules, /A hold in chat or in a Drive file takes effect immediately/);
+  assert.match(rules, /Every result handover uses this combined header/);
+  assert.match(rules, /Label every test result mock, scratch, dry run or live/);
   assert.doesNotMatch(rules, /Who merges after green checks/);
   assert.doesNotMatch(rules, /Whether parallel and executor may exchange directly/);
+});
+
+test('combined handover template and retro file are published', () => {
+  const handover = read('templates/handover.md');
+  for (const field of ['From:', 'To:', 'Subject:', 'Repo SHAs:', 'Source brief:', 'Urgency:', 'PR:', 'Merge commit:', 'Base:', 'Deleted:', 'Changed:', 'Checks:', 'Privacy scan:', 'Remaining risks:', 'Next owner:', 'caught_by:']) {
+    assert.ok(handover.includes(field), `handover missing ${field}`);
+  }
+  const retro = read('docs/role-rules-retro.md');
+  assert.match(retro, /shallow clone produced 18 false status-cycle errors/);
+  assert.match(retro, /Read columns by name/);
+  assert.match(retro, /What works and stays/);
 });
 
 test('brief template carries the accepted required new-schema fields', () => {
@@ -52,11 +66,13 @@ test('published role-rules page is self-contained and readable', () => {
   assert.match(html, /<style>/);
   assert.doesNotMatch(html, /<script\b/i);
   assert.doesNotMatch(html, /<link[^>]+stylesheet/i);
-  for (const section of ['shared-rules', 'owner', 'coordinator', 'reviewer', 'executor', 'parallel']) {
+  for (const section of ['shared-rules', 'owner', 'coordinator', 'reviewer', 'executor', 'parallel', 'combined-handover-header', 'retro-and-repo-gates']) {
     assert.match(html, new RegExp(`<h2 id="${section}">`), `missing section ${section}`);
   }
   assert.match(html, /brief\.merge/);
   assert.match(html, /valid code containing <code>&lt;<\/code> is allowed/);
   assert.match(html, /templates\/GATES\.md/);
+  assert.match(html, /docs\/role-rules-retro\.md/);
+  assert.doesNotMatch(html, /href="role-rules-retro\.md"/);
   assert.match(html, /<pre tabindex="0">/);
 });

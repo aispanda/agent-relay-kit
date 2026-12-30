@@ -1,0 +1,8 @@
+{
+  "machineId": "workstation-1",
+  "os": "macos|linux|windows",
+  "adapters": ["drive-poll", "local-api", "headless-cli"],
+  "bind": "127.0.0.1",
+  "workspaceRoot": "/path/to/projects",
+  "secretSource": "environment|keychain|secret-manager"
+}

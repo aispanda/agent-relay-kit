@@ -1,5 +1,7 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -8,4 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: node tests/route.test.mjs
+      - run: node tests/listener.test.mjs
       - run: node --check src/local-listener/server.mjs

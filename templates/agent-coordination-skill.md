@@ -17,7 +17,7 @@ Use this template when several roles coordinate through shared Drive files and w
 
 - **Detail channel:** shared Drive inbox and handover folders, plus repository records. Put the brief, handover, report and evidence in files.
 - **Wake channel:** link, subject and urgency only. Never put task details, secrets or private identifiers in a wake.
-- **Cloud peer:** signed webhook to a public HTTPS receiver, or a chat ping from an own approved in-app browser session or an owner approved browser session recorded in config. Never send as another role.
+- **Cloud peer:** signed webhook to a public HTTPS receiver, or a chat ping from an own approved in-app browser session or an owner approved wake only browser session recorded in config for the named project and role (wake only, revocable, no general browsing, mail, approvals, or sending as the owner). Never send as another role.
 - **Local peer:** no public webhook. Use Drive watcher/poll, a private local listener on loopback or a private network, or a documented human/UI exception.
 - **Fallback:** keep Drive polling active for every role; deduplicate wakes by fileId.
 - **Allowed edges:** <list allowed `from -> to` edges here>. Refuse any direction not listed.

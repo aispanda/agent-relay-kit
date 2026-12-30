@@ -75,7 +75,7 @@
     "staleMinutes": 60,
     "scriptFirst": true
   },
-  "browserAccess": "REPLACE_OWN_OR_OWNER_APPROVED_BROWSER_SESSION_RECORDED_IN_CONFIG",
+  "browserAccess": "REPLACE_WAKE_ONLY_OWN_OR_OWNER_APPROVED_SESSION_FOR_NAMED_PROJECT_ROLE",
   "bind": "127.0.0.1",
   "maxConcurrent": 1
 }

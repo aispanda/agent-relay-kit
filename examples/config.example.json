@@ -1,0 +1,18 @@
+{
+  "project": "example-project",
+  "drive": { "inboxFolderId": "REPLACE", "handoverFolderId": "REPLACE" },
+  "roles": ["owner", "coordinator", "reviewer", "executor", "third-perspective", "escalation"],
+  "allowedEdges": [
+    ["coordinator", "reviewer"], ["reviewer", "coordinator"],
+    ["coordinator", "executor"], ["executor", "coordinator"],
+    ["coordinator", "third-perspective"], ["third-perspective", "coordinator"],
+    ["third-perspective", "executor"], ["executor", "third-perspective"]
+  ],
+  "adapters": {
+    "executor": { "type": "drive-poll", "intervalSeconds": 60 },
+    "reviewer": { "type": "chat-only" },
+    "third-perspective": { "type": "webhook", "urlProperty": "THIRD_PERSPECTIVE_WEBHOOK_URL", "secretProperty": "THIRD_PERSPECTIVE_WEBHOOK_SECRET" },
+    "escalation": { "type": "headless-cli", "bind": "127.0.0.1" }
+  },
+  "watchdog": { "staleMinutes": 60, "scriptFirst": true }
+}

@@ -18,5 +18,6 @@ test('task checklist template has fixed fields in order and placeholders only', 
   assert.match(text, /REPLACE_OWNER|<task id and short subject>/);
   assert.match(text, /<pending\|in_progress\|blocked\|done\|stopped>/);
   assert.match(text, /<next owner and next action>/);
+  assert.match(text, /parallel review\/build/i);
   assert.doesNotMatch(text, /https?:\/\//);
 });

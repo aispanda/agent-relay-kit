@@ -40,7 +40,7 @@ For local roles, keep Drive polling as fallback. A private local listener may wa
 Plan -> scoped validation -> brief -> acknowledgement -> execution branch -> checks -> coordinator review -> scoped final review -> merge -> report with caught_by.
 
 ## Task checklist
-Keep one task checklist per active work package using `templates/task-checklist.yaml`. The fields are fixed: `owner`, `task`, `status`, `proof`, `next`. Review it before sending a brief, and update it after every ping and after every merge. Public examples use placeholders only.
+Keep one task checklist per active work package using `templates/task-checklist.yaml`. The fields are fixed: `owner`, `task`, `status`, `proof`, `next`. Review it before sending a brief, and update it after every ping and after every merge. Before any brief, the coordinator evaluates parallel review or build work for an idle parallel agent: assign a scoped slice or record none with a reason. Public examples use placeholders only.
 
 Across machines:
 - Cloud coordinator -> local executor: upload brief to Drive; local executor learns of it through its Drive watcher or private local listener. Do not point the cloud router at loopback.

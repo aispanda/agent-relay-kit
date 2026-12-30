@@ -1,0 +1,9 @@
+# Task checklist template — placeholders only.
+# Review before sending a brief. Update after every ping and after every merge.
+# Fields are fixed: owner, task, status, proof, next.
+owner: "<role or REPLACE_OWNER>"
+task: "<task id and short subject>"
+status: "<pending|in_progress|blocked|done|stopped>"
+proof:
+  - "<PR link, merge commit, check result or evidence link>"
+next: "<next owner and next action>"

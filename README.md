@@ -2,6 +2,10 @@
 
 Status: early draft, not production. Version 0.1.0. See [CHANGELOG.md](CHANGELOG.md).
 
+## Role rules and gates
+
+The public role-rules template is [docs/role-rules.md](docs/role-rules.md), also published as a static page at https://aispanda.github.io/agent-relay-kit/. Put repo-specific executable gate commands in that repo's `GATES.md`; start from [templates/GATES.md](templates/GATES.md). Briefs use [templates/brief.yaml](templates/brief.yaml), with acknowledgement and report blocks in [templates/acknowledgement.md](templates/acknowledgement.md) and [templates/run-report.md](templates/run-report.md).
+
 ## What it is
 
 Agent Relay Kit lets several AI agents work on one project without talking over each other. Every message is a file with one sender role and one recipient role in its name. Scripts do the routing, polling and watching, so no model tokens are spent until an agent actually has work. Owners keep every decision; agents report and stop when something is out of scope.

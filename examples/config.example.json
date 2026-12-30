@@ -1,0 +1,81 @@
+{
+  "project": "example-project",
+  "drive": {
+    "inboxFolderId": "REPLACE",
+    "handoverFolderId": "REPLACE"
+  },
+  "roles": [
+    "owner",
+    "coordinator",
+    "reviewer",
+    "executor",
+    "third-perspective",
+    "escalation"
+  ],
+  "allowedEdges": [
+    [
+      "coordinator",
+      "reviewer"
+    ],
+    [
+      "reviewer",
+      "coordinator"
+    ],
+    [
+      "coordinator",
+      "executor"
+    ],
+    [
+      "executor",
+      "coordinator"
+    ],
+    [
+      "coordinator",
+      "third-perspective"
+    ],
+    [
+      "third-perspective",
+      "coordinator"
+    ],
+    [
+      "third-perspective",
+      "executor"
+    ],
+    [
+      "executor",
+      "third-perspective"
+    ]
+  ],
+  "adapters": {
+    "executor": {
+      "type": "drive-poll",
+      "intervalSeconds": 60
+    },
+    "reviewer": {
+      "type": "chat-only"
+    },
+    "third-perspective": {
+      "type": "webhook",
+      "urlProperty": "THIRD_PERSPECTIVE_WEBHOOK_URL",
+      "secretProperty": "THIRD_PERSPECTIVE_WEBHOOK_SECRET"
+    },
+    "escalation": {
+      "type": "headless-cli",
+      "command": "REPLACE_COMMAND",
+      "args": [
+        "-p",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "timeoutMs": 600000
+    }
+  },
+  "watchdog": {
+    "staleMinutes": 60,
+    "scriptFirst": true
+  },
+  "browserAccess": "REPLACE_WAKE_ONLY_OWN_OR_OWNER_APPROVED_SESSION_FOR_NAMED_PROJECT_ROLE",
+  "bind": "127.0.0.1",
+  "maxConcurrent": 1
+}

@@ -1,5 +1,6 @@
 # Task checklist template — placeholders only.
 # Review before sending a brief. Update after every ping and after every merge.
+# Before any brief, coordinator evaluates parallel review/build for an idle parallel agent; assign it or record none reason.
 # Fields are fixed: owner, task, status, proof, next.
 owner: "<role or REPLACE_OWNER>"
 task: "<task id and short subject>"

@@ -4,7 +4,7 @@ Status: early draft, not production. Version 0.1.0. See [CHANGELOG.md](CHANGELOG
 
 ## Role rules and gates
 
-The public role-rules template is [docs/role-rules.md](docs/role-rules.md), also published as a static page at https://aispanda.github.io/agent-relay-kit/. Put repo-specific executable gate commands in that repo's `GATES.md`; start from [templates/GATES.md](templates/GATES.md). Briefs use [templates/brief.yaml](templates/brief.yaml), with acknowledgement and report blocks in [templates/acknowledgement.md](templates/acknowledgement.md) and [templates/run-report.md](templates/run-report.md).
+The public role-rules template is [docs/role-rules.md](docs/role-rules.md), also published as a static page at https://aispanda.github.io/agent-relay-kit/. Durable lessons live in [docs/role-rules-retro.md](docs/role-rules-retro.md). Put repo-specific executable gate commands in that repo's `GATES.md`; start from [templates/GATES.md](templates/GATES.md). Briefs use [templates/brief.yaml](templates/brief.yaml), with acknowledgement, handover and report blocks in [templates/acknowledgement.md](templates/acknowledgement.md), [templates/handover.md](templates/handover.md) and [templates/run-report.md](templates/run-report.md).
 
 ## What it is
 

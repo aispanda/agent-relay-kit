@@ -39,6 +39,9 @@ For local roles, keep Drive polling as fallback. A private local listener may wa
 ## Flow
 Plan -> scoped validation -> brief -> acknowledgement -> execution branch -> checks -> coordinator review -> scoped final review -> merge -> report with caught_by.
 
+## Task checklist
+Keep one task checklist per active work package using `templates/task-checklist.yaml`. The fields are fixed: `owner`, `task`, `status`, `proof`, `next`. Review it before sending a brief, and update it after every ping and after every merge. Public examples use placeholders only.
+
 Across machines:
 - Cloud coordinator -> local executor: upload brief to Drive; local executor learns of it through its Drive watcher or private local listener. Do not point the cloud router at loopback.
 - Local executor -> cloud coordinator: upload handover to Drive; wake the cloud coordinator through its public webhook when available, or through an approved own-browser/UI wake with the Drive link, subject and urgency.

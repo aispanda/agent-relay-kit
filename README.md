@@ -35,7 +35,8 @@ Agents have two wake classes. Pick the wake path for the role and machine, not f
 2. Set `AGENT_RELAY_CONFIG` to that file's path, and keep secrets in environment variables or a secret manager, never in the config.
 3. Classify each role as cloud, local or hybrid and choose one wake adapter per role from the table below.
 4. Upload the detail file to Drive first, then send a wake with only the file link, subject and urgency.
-5. Run the tests with `npm test`.
+5. Keep the task checklist in `templates/task-checklist.yaml` style with fixed fields `owner`, `task`, `status`, `proof` and `next`. Review it before sending a brief, and update it after every ping and after every merge.
+6. Run the tests with `npm test`.
 
 ## Adapters
 
@@ -70,6 +71,7 @@ Ready to copy, in [templates/](templates/):
 * `acknowledgement.md`: proof that a message was picked up
 * `handover.md`: a result or question passed between roles
 * `run-report.md`: what ran, what failed and which check caught it
+* `task-checklist.yaml`: fixed-field task checklist (`owner`, `task`, `status`, `proof`, `next`) reviewed before a brief and updated after every ping and merge
 * `machine-profile.example.json`: what one machine offers to the kit
 * `agent-coordination-skill.md`: lean coordination skill with roles, channels, cloud/local matrix, quality and efficiency bars
 

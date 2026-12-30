@@ -33,10 +33,11 @@ Use this template when several roles coordinate through shared Drive files and w
 ## Rules
 
 1. One active work package per executor. A new package starts only after the prior one is complete, stopped or explicitly superseded.
-2. Write a complete brief before starting: base SHA, branch, PR title, priority, scope, out-of-scope, acceptance checks, report format, privacy rule and stop conditions.
-3. Read only files addressed to your role or `any-agent`; acknowledge pickup before acting.
-4. Upload the detail file to Drive first, then send one wake with the file link, subject and urgency.
-5. Work on a branch and open the PR titled with the run id. Merge only after all required checks pass, with no bypass, unless the owner explicitly authorizes an exception in writing.
+2. Review the task checklist before sending a brief, and update it after every ping and after every merge. Use the fixed fields `owner`, `task`, `status`, `proof` and `next` from `task-checklist.yaml`.
+3. Write a complete brief before starting: base SHA, branch, PR title, priority, scope, out-of-scope, acceptance checks, report format, privacy rule and stop conditions.
+4. Read only files addressed to your role or `any-agent`; acknowledge pickup before acting.
+5. Upload the detail file to Drive first, then send one wake with the file link, subject and urgency.
+6. Work on a branch and open the PR titled with the run id. Merge only after all required checks pass, with no bypass, unless the owner explicitly authorizes an exception in writing.
 6. Stop and report to the coordinator for merges, scope changes, final source/quote/story/design calls, RAID log changes and decisions. The owner decides.
 7. Never expose credentials, private paths, owner names, private IDs or secrets in repo, Drive, chat or logs.
 8. Include proof in the handover: PR, merge commit, changed files, checks, privacy scan, remaining risks and `caught_by`.

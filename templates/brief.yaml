@@ -1,15 +1,45 @@
+# Brief template — replace every REPLACE_* value before dispatch.
+# Required keys: run, base, branch, pr_title, priority, scope, out_of_scope,
+# run_on.*, skills, merge, edits, gates, acceptance, report, privacy.
+# Literal "<" is allowed inside code in edits and gates.
 reviewStatus: COMPLETE
-run: WP-EXAMPLE
+run: REPLACE_RUN
+base: REPLACE_BASE_SHA
+branch: REPLACE_BRANCH
+pr_title: REPLACE_RUN
+priority: normal
 repos:
-  - name: example/repo
-    base: REPLACE_COMMIT
+  - REPLACE_OWNER/REPLACE_REPO
 goal: One measurable outcome.
-owner_words: "Exact owner approval when a new decision is claimed."
+scope:
+  - What is in this run.
+out_of_scope:
+  - What is explicitly not in this run.
+owner_words:
+  REPLACE_DECISION: "Quoted owner words only when a new decision is claimed."
 edits:
   - file: path/to/file
-    change: Exact bounded change.
-order: [step-one, step-two]
-gates: [tests, lint, security-scan]
+    change: Exact bounded change. Code with < is allowed here.
+order:
+  - Do the edits on a branch, run the gates, and open the pull request.
+run_on:
+  ide: REPLACE_IDE
+  thread: REPLACE_THREAD
+  model: REPLACE_PROVIDER/REPLACE_MODEL
+  reasoning: REPLACE_REASONING
+skills:
+  - name: REPLACE_SKILL
+    source: REPLACE_SOURCE
+    version: REPLACE_VERSION
+merge: no
+gates:
+  - REPLACE_COMMAND
+acceptance:
+  - Each command or observable result that proves the change.
+report:
+  - runs/REPLACE_RUN/report.md
+privacy:
+  - Role names only; no owner name, secrets, private paths, private IDs or RAID detail.
 decisions: []
 stop_and_report_if:
   - Scope, source or permission is unclear.
